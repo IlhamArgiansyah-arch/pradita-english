@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi Pradita English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pelatih bahasa yang tegas dan ramah — satu bab, satu misi.
+   IDEA: papan instrumen kokpit: setiap bab satu "indikator" dengan jarum progres.
+   PICTURE: peta 10 bab berupa deret indikator bernilai, lalu ruang ujian CBT sebagai alat kerja.
+   COLOUR & TYPE: kobalt seragam sekolah, putih, oranye sinyal; Barlow Condensed + Barlow.
+   LAYOUT: pita kobalt penuh dengan navigasi, lalu satu tampilan per hash (beranda, bab-N, simulasi). */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fc,#0b1230);--card:light-dark(#fff,#131c42);--ink:light-dark(#121a3a,#e9edfb);--mut:light-dark(#5a6488,#9aa5cc);--line:light-dark(#dde3f3,#26305e);--co:#1d3fb8;--co2:light-dark(#e7ecff,#1b2758);--coT:light-dark(#1d3fb8,#8ea6ff);--acc:#ff5a36;--ok:#12a06a;--rg:#f0a000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.mut{color:var(--mut)}.small{font-size:14px}.hide{display:none!important}
+button,input{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--co);border-color:var(--co);color:#fff}.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mx{display:inline-grid;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:6px;padding:2px 6px;margin:2px 3px;column-gap:10px;font-variant-numeric:tabular-nums;line-height:1.3;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--co);color:#fff;padding:18px max(5vw,16px) 0}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.brand h1{font-size:clamp(30px,4.5vw,46px)}.brand p{margin:4px 0 14px;opacity:.85;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 16px;border-radius:10px 10px 0 0;opacity:.85}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+@media(max-width:600px){nav a{padding:12px 10px;font-size:15px}}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><h1>Misi Pradita · English</h1><p>10 bab reading &amp; listening, latihan per bab, dan simulasi bertimer</p></div>
+  <nav id="nav"><a href="#beranda" data-v="beranda">Peta bab</a><a href="#bab-1" data-v="bab">Belajar bab</a><a href="#simulasi" data-v="simulasi">Simulasi</a></nav>
+</div></header>
+
+<style>
+.stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.stat .card b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(30px,4vw,42px);display:block;line-height:1;color:var(--coT)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.gauge{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink)}
+.gauge:hover{border-color:var(--co)}
+.dial{flex:none;width:64px;height:64px}
+.gauge h3{font-size:19px;overflow-wrap:anywhere}.gauge p{margin:2px 0 0}
+.lvl{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--co2);color:var(--coT);margin-top:4px}
+.lvl.bio{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok)}.lvl.kim{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)}
+@media(max-width:700px){.stat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main id="v-beranda" class="band"><div class="wrap">
+  <div class="stat">
+    <div class="card"><b id="sBab">0/10</b><span class="small mut">bab sudah dikuasai (≥ 80%)</span></div>
+    <div class="card"><b id="sAvg">—</b><span class="small mut">rata-rata nilai uji bab</span></div>
+    <div class="card"><b id="sSim">—</b><span class="small mut">nilai simulasi terakhir</span></div>
+    <div class="card"><b>160</b><span class="small mut">soal orisinal + pembahasan</span></div>
+  </div>
+  <h2 style="margin-bottom:6px">Peta 10 bab</h2>
+  <p class="mut" style="margin-top:0">Lingkaran menunjukkan nilai terbaik uji bab. Cakupan bab mengikuti e-book persiapan (short functional text dan jenis-jenis teks) serta kisi-kisi resmi Tes Akademik: 30 reading + 10 listening. Soal listening dibacakan oleh suara bahasa Inggris dari perangkat; pakai headset.</p>
+  <div class="grid" id="babGrid"></div>
+  <section class="card" style="margin-top:22px"><h3>Cara pakai yang disarankan</h3>
+    <ol style="margin:10px 0 0;padding-left:20px"><li>Baca ringkasan materi satu bab, lalu kerjakan <b>Latihan</b> (pembahasan langsung muncul).</li><li>Setelah paham, kerjakan <b>Uji bab</b> (15 menit). Target ≥ 80% sebelum pindah bab.</li><li>Latih listening setiap hari (bab 10), lalu kerjakan <b>Simulasi</b> 40 soal / 90 menit dengan headset.</li><li>Ulangi bab yang muncul di daftar "perlu diulang" pada hasil simulasi.</li></ol></section>
+</div></main>
+
+<style>
+.bhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:16px}
+.bnav{display:flex;gap:8px;flex-wrap:wrap}
+.mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.mat h4{margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:600}.mat ul{margin:0;padding-left:20px}
+.rumus{font-family:ui-monospace,Menlo,monospace;font-size:15px;background:var(--co2);padding:12px 14px;border-radius:10px;overflow-x:auto}.rumus div{white-space:pre-wrap;margin:2px 0}
+.trap{border-left:4px solid var(--acc);padding:8px 14px;margin-top:14px}
+.modes{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+@media(max-width:760px){.mat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="v-bab" class="band hide"><div class="wrap">
+  <div id="babInfo"></div>
+  <section id="babQuiz" style="margin-top:20px"></section>
+</div></main>
+
+<style>
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.pick h3{font-size:26px}.pick p{margin:6px 0 14px}
+@media(max-width:860px){.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="v-simulasi" class="band hide"><div class="wrap">
+  <section id="simPick">
+    <h2>Simulasi tes akademik</h2>
+    <p class="mut">40 soal (10 listening + 30 reading) · 90 menit · tanda Yakin/Ragu seperti CBT asli. Gunakan headset untuk listening. Pembahasan dan analisis per bab muncul setelah dikumpulkan. Siapkan kertas buram.</p>
+    <div class="pick" id="simCards"></div>
+    <section class="card" style="margin-top:22px"><h3>Riwayat</h3><div id="hist" class="small" style="margin-top:10px"></div></section>
+  </section>
+  <section id="simQuiz"></section>
+</div></main>
+
+<style>
+.cbt{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}
+.cbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.timer{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:32px;font-variant-numeric:tabular-nums;color:var(--coT)}.timer.low{color:var(--acc)}
+.qtxt{font-size:17.5px;margin:4px 0 14px}.qtopic{font-size:14px;color:var(--mut)}
+.choice{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;min-height:48px;font-size:16px}
+.choice b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:14px}
+.choice.sel{border-color:var(--co)}.choice.sel b{background:var(--co);border-color:var(--co);color:#fff}
+.choice.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}.choice.wrong{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.choice:disabled{cursor:default;color:var(--ink)}
+.sure{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}.sure label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}.sure input{width:20px;height:20px}
+.navq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.navq button{min-height:42px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.navq .ans{background:var(--co);border-color:var(--co);color:#fff}.navq .rag{background:var(--rg);border-color:var(--rg);color:#1a1200}.navq .cur{outline:3px solid var(--acc);outline-offset:1px}
+.navq .ok{background:var(--ok);border-color:var(--ok);color:#fff}.navq .no{background:var(--acc);border-color:var(--acc);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mut);margin:10px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.expl{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--co2);font-size:15.5px}
+.score{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.score .big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(56px,10vw,88px);line-height:1;color:var(--coT)}
+.bars{display:grid;gap:8px;margin-top:10px}.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px}
+.bar .tr{height:12px;border-radius:6px;background:var(--co2)}.bar i{display:block;height:100%;border-radius:6px;background:var(--co)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ritem{border-top:1px solid var(--line);padding:14px 0}
+.passage{background:var(--co2);border-radius:12px;padding:14px 16px;margin-bottom:14px;max-height:380px;overflow:auto;font-size:15.5px}.passage p{margin:6px 0}.passage .center{text-align:center}.passage ol{margin:6px 0;padding-left:22px}
+.tb{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:6px}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb th{background:var(--card)}
+.listen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.dlg{position:fixed;inset:0;background:rgb(5 10 30/.55);display:grid;place-items:center;padding:16px;z-index:9}.dlg .card{max-width:440px}
+@media(max-width:860px){.cbt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 3em}.bar .tr{grid-column:1/-1;grid-row:2}}
+</style>
+<div class="dlg hide" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="card"><h3 id="dlgT"></h3><p id="dlgP"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="dlgNo" type="button">Kembali</button><button class="btn pri" id="dlgYes" type="button">Ya</button></div></div></div>
+
+<footer class="band small mut"><div class="wrap">Website latihan mandiri untuk persiapan Tes Akademik SMA Pradita Dirgantara. Semua soal dan pembahasan disusun sendiri (orisinal) mengikuti cakupan kisi-kisi resmi dan bab-bab bank soal persiapan; bukan soal tes asli. Progres tersimpan di browser perangkat ini.</div></footer>
+
+<script>
+/* Misi Pradita · Bahasa Inggris — 10 bab. Semua teks dan soal orisinal.
+   g = id teks bacaan (window.TEKS), s = skrip listening (dibacakan suara perangkat). */
+window.TEKS = {
+ msg1:{judul:"Short message", isi:"<p>Dinda,</p><p>Mom called. She will be home late because she has to visit Grandma in the hospital. Please heat the soup in the fridge for dinner and don't forget to lock the back door before you go to bed.</p><p>Kak Rara</p>"},
+ notice1:{judul:"Notices", isi:"<p><b>Notice A</b> (on a wall): WET PAINT. Do not touch the walls until Friday.</p><p><b>Notice B</b> (on a box): Keep out of reach of children. Store below 30 °C. Do not use after the expiry date.</p><p><b>Notice C</b> (on a door): Please switch off your mobile phone. Silence, test in progress.</p>"},
+ msg2:{judul:"Short message", isi:"<p>Tio,</p><p>The futsal match is moved to Sunday at 3 p.m. because the school field is being repaired on Saturday. Please tell the other players and bring your own drinking bottle.</p><p>Coach Andi</p>"},
+ ann1:{judul:"Announcement", isi:"<p class='center'><b>ANNOUNCEMENT</b></p><p>The school library will be closed from 10 to 14 March for renovation. Students who want to return books may put them in the drop box in front of the teachers' room.</p><p>The library will reopen on Monday, 17 March, with a new reading corner and ten new computers.</p><p>Mrs. Wulan<br>Head Librarian</p>"},
+ inv1:{judul:"Invitation", isi:"<p>Dear members of the Science Club,</p><p>You are cordially invited to our <b>Rocket Launch Day</b>.</p><p>Date: Saturday, 5 April<br>Time: 7.30 a.m. – 11.00 a.m.<br>Venue: School football field</p><p>Bring your own water rocket and a hat. RSVP to Bima (Class 9B) by 2 April.</p><p>Science Club Committee</p>"},
+ email1:{judul:"E-mail", isi:"<p>Dear Uncle Bayu,</p><p>Thank you so much for the telescope you sent for my birthday. Last night I used it to look at the Moon, and I could see its craters clearly!</p><p>Dad says we can go to the hills next month, where the sky is darker, so I can try to see Saturn's rings. I'll send you photos when we do.</p><p>Please come and visit us during the holidays.</p><p>Love,<br>Kirana</p>"},
+ memo1:{judul:"Memo", isi:"<p><b>MEMO</b><br>To: All Grade 8 homeroom teachers<br>From: Vice Principal<br>Date: 12 May<br>Subject: Parent meeting</p><p>Please remind your students that the parent meeting will be held on Saturday, 17 May, at 9 a.m. in the school hall. Report cards will be given directly to the parents. Thank you.</p>"},
+ label1:{judul:"Label", isi:"<p><b>SUNNY Orange Drink</b></p><p>Ingredients: water, sugar, orange concentrate (10%), vitamin C, natural flavouring.<br>Net volume: 250 ml</p><p>Shake well before drinking. Best served cold.<br>Best before: see the bottom of the can.</p>"},
+ sched1:{judul:"Flight schedule", isi:"<table class='tb'><tr><th>Flight</th><th>Route</th><th>Departure</th><th>Arrival</th></tr><tr><td>GA 210</td><td>Jakarta – Solo</td><td>06.10</td><td>07.25</td></tr><tr><td>QZ 755</td><td>Jakarta – Solo</td><td>09.40</td><td>10.55</td></tr><tr><td>ID 635</td><td>Jakarta – Surabaya</td><td>11.15</td><td>12.45</td></tr></table>"},
+ ad1:{judul:"Advertisement", isi:"<p class='center'><b>FOR SALE</b></p><p>Second-hand bicycle, 24-inch, blue, in very good condition with new tyres. Only Rp850,000 (negotiable).</p><p>Interested? Meet Pak Dimas at the school canteen after 4 p.m.</p>"},
+ desc1:{judul:"Descriptive text", isi:"<p>My grandfather, Pak Harun, is a retired Air Force mechanic. He is seventy years old, but he still walks two kilometres every morning.</p><p>He is tall and thin, with short white hair and a thick moustache. His hands are rough because he worked with aircraft engines for thirty years.</p><p>Grandpa is patient and funny. Whenever I visit him, he tells me stories about the planes he repaired, and he always ends them with a joke.</p>"},
+ rep1:{judul:"Report text", isi:"<p>Volcanoes are openings in the Earth's crust through which molten rock, gases, and ash escape. Molten rock below the surface is called magma; when it reaches the surface, it is called lava.</p><p>Volcanoes are usually found where tectonic plates meet. Indonesia, which lies on the Pacific Ring of Fire, has more than one hundred active volcanoes.</p><p>Although eruptions can be dangerous, volcanic ash makes the soil very fertile. That is why many farmers live on the slopes of volcanoes.</p>"},
+ nar1:{judul:"Narrative text", isi:"<p>Sari had practised for weeks for the village kite festival. Her red kite was the most beautiful she had ever made.</p><p>The night before the festival, a strong wind blew through the yard and broke the kite's frame. Sari cried. She thought she had lost her chance.</p><p>Her grandfather came out with an old bamboo stick from the fence. Together they worked until midnight to build a new frame. It was not as pretty as before, but it was lighter.</p><p>The next morning, Sari's kite flew higher than any other kite. She smiled at her grandfather and whispered, \"We did it together.\"</p>"},
+ nar2:{judul:"Narrative text", isi:"<p>Long ago, there was a dry valley where people kept their water for themselves. One day an old woman came and asked for a drink. Everyone refused except a poor boy named Raka, who gave her his last cup of water.</p><p>The old woman thanked him and said, \"Tonight, climb the hill and do not come down until morning.\" Raka did as she said.</p><p>That night, heavy rain fell without stopping. By morning, the valley had turned into a wide blue lake. Raka, safe on the hill, became the first person to live beside the lake, and he always shared its water with travellers.</p>"},
+ rec1:{judul:"Recount text", isi:"<p>Last holiday, our scout troop went camping at the foot of a mountain. We arrived at noon and set up four tents near a small river.</p><p>In the evening, it rained heavily. Water came into one tent, so six of us had to squeeze into another tent. It was uncomfortable, but we sang songs until we fell asleep.</p><p>At four o'clock the next morning, we hiked to a hilltop to watch the sunrise. It was cold, but the view was amazing. We went home that afternoon, tired but happy.</p>"},
+ rec2:{judul:"Recount text (biography)", isi:"<p>Bacharuddin Jusuf Habibie was born on 25 June 1936 in Parepare, South Sulawesi. After finishing high school, he studied aeronautical engineering in Aachen, Germany, and later worked for an aircraft company there.</p><p>In the 1970s he returned to Indonesia and led the national aircraft industry in Bandung. Under his leadership, engineers designed the N250 Gatotkaca, a turboprop plane that made its first flight in 1995.</p><p>In 1998 Habibie became the third President of Indonesia. He died in Jakarta on 11 September 2019 and is remembered as the father of Indonesian aviation technology.</p>"},
+ pro1:{judul:"Procedure text", isi:"<p><b>How to Make a Simple Water Rocket</b></p><p>Materials: two 1.5-litre plastic bottles, thick cardboard, strong tape, scissors, a cork with a valve, a bicycle pump.</p><ol><li>Cut the top part of one bottle to make a nose cone.</li><li>Tape the nose cone onto the bottom of the second bottle.</li><li>Cut three fins from the cardboard and tape them near the bottle's mouth.</li><li>Fill the rocket one-third full with water and close it with the cork.</li><li>Connect the pump, point the rocket up in an open field, and pump until it launches. Always stand back!</li></ol>"},
+ pro2:{judul:"Procedure text", isi:"<p><b>How to Use a Fire Extinguisher (PASS)</b></p><ol><li><b>Pull</b> the safety pin.</li><li><b>Aim</b> the nozzle at the base of the fire, not at the flames.</li><li><b>Squeeze</b> the handle slowly.</li><li><b>Sweep</b> the nozzle from side to side until the fire is out.</li></ol><p>If the fire becomes too big, leave the building immediately and call the fire brigade.</p>"},
+ song1:{judul:"Song (original lyrics)", isi:"<p><b>Above the Clouds</b></p><p>When the morning light is calling,<br>And my doubts begin to fade,<br>I will rise above the clouds<br>Like the dreams that we have made.</p><p>Every storm will make me stronger,<br>Every fall will teach me why,<br>Keep your wings wide open, brother,<br>There's a whole world in the sky.</p>"}
+};
+
+window.BAB = [
+{id:1, nama:"Short message & notice", k:["Short message: pesan singkat dari pengirim ke penerima (siapa, apa, mengapa). Bagian: penerima, isi, pengirim.","Notice/caution: peringatan atau larangan singkat di tempat umum atau pada kemasan.","Soal khas: tujuan pesan, siapa penulis, di mana notice ditemukan, makna notice."],
+ r:["Don't / Do not … = larangan","Keep out of reach of children = jauhkan dari jangkauan anak-anak","Expiry date / best before = tanggal kedaluwarsa"], j:"Untuk pertanyaan 'where can we find …', bayangkan tempat yang paling logis untuk peringatan tersebut.",
+ soal:[
+  {g:"msg1", q:"Who wrote the message?", o:["Mom","Grandma","Dinda","Kak Rara","The doctor"], a:3, p:"Nama di bagian akhir pesan adalah penulisnya: Kak Rara."},
+  {g:"msg1", q:"Why will Mom come home late?", o:["She is working late","She has to visit Grandma in the hospital","She is cooking soup","She is shopping","She is sick"], a:1, p:"\"She has to visit Grandma in the hospital.\""},
+  {g:"msg1", q:"What should Dinda do before going to bed?", o:["Call Mom","Heat the soup","Lock the back door","Visit Grandma","Clean the fridge"], a:2, p:"\"don't forget to lock the back door before you go to bed\"."},
+  {g:"notice1", q:"What does Notice A mean?", o:["We may paint the walls","The walls have just been painted, so we should not touch them","The walls will be painted on Friday","We must clean the walls","The paint is for sale"], a:1, p:"Wet paint = cat masih basah, jangan disentuh sampai Jumat."},
+  {g:"notice1", q:"\"Keep out of reach of children\" in Notice B means the product must be …", o:["given to children","kept in a cold place","placed where children cannot get it","used by children only","thrown away"], a:2, p:"Out of reach = di luar jangkauan."},
+  {g:"notice1", q:"Where can we most likely find Notice B?", o:["On a classroom door","On a medicine package","On a bus","On a football field","On a wall being painted"], a:1, p:"Peringatan suhu penyimpanan dan tanggal kedaluwarsa biasanya ada pada kemasan obat."},
+  {g:"notice1", q:"Notice C is most likely found …", o:["in a market","in an exam room","in a canteen","at a bus station","in a park"], a:1, p:"\"Silence, test in progress\" → ruang ujian."},
+  {g:"msg2", q:"Why was the futsal match moved?", o:["The coach is sick","It will rain on Saturday","The school field is being repaired on Saturday","The players are busy","There is a test on Saturday"], a:2, p:"\"because the school field is being repaired on Saturday\"."}
+ ]},
+{id:2, nama:"Announcement & invitation", k:["Announcement: informasi untuk umum. Unsur: judul, isi (apa, kapan, di mana, siapa), pengumum.","Invitation: undangan acara. Unsur: penerima, acara, waktu, tempat, RSVP/konfirmasi, pengundang.","Formal: 'You are cordially invited …'; informal: 'Come and join us …'."],
+ r:["RSVP = mohon konfirmasi kehadiran","Venue = tempat acara","Reopen / postpone / cancel = buka kembali / tunda / batal"], j:"Bedakan tanggal acara dan tanggal batas (deadline) konfirmasi.",
+ soal:[
+  {g:"ann1", q:"What is the purpose of the announcement?", o:["To invite students to a party","To inform students that the library will be closed for a while","To sell new computers","To ask students to borrow more books","To introduce the new librarian"], a:1, p:"Pengumuman memberi tahu bahwa perpustakaan tutup 10–14 Maret."},
+  {g:"ann1", q:"Where can students return their books during the closure?", o:["In the library","In the classroom","In the drop box in front of the teachers' room","At the reading corner","To Mrs. Wulan's house"], a:2, p:"\"put them in the drop box in front of the teachers' room\"."},
+  {g:"ann1", q:"What will be new when the library reopens?", o:["A canteen and a garden","A reading corner and ten new computers","New librarians","A football field","A science laboratory"], a:1, p:"\"with a new reading corner and ten new computers\"."},
+  {g:"ann1", q:"The word \"renovation\" is closest in meaning to …", o:["cleaning the floor","repairing and improving a building","moving to a new place","celebrating an event","buying new books"], a:1, p:"Renovation = perbaikan dan pembaruan bangunan."},
+  {g:"inv1", q:"What kind of text is it?", o:["Announcement","Invitation","Advertisement","Memo","Notice"], a:1, p:"\"You are cordially invited to …\" adalah ciri undangan."},
+  {g:"inv1", q:"What should the guests bring?", o:["Food and drinks","A water rocket and a hat","A football","Money","A camera"], a:1, p:"\"Bring your own water rocket and a hat.\""},
+  {g:"inv1", q:"\"RSVP to Bima by 2 April\" means members should …", o:["give a present to Bima","tell Bima whether they will come before 2 April","meet Bima on 2 April","launch rockets on 2 April","pay Bima"], a:1, p:"RSVP = konfirmasi kehadiran."},
+  {g:"inv1", q:"How long will the event last?", o:["2 hours","2.5 hours","3 hours","3.5 hours","4 hours"], a:3, p:"7.30 – 11.00 = 3 jam 30 menit."}
+ ]},
+{id:3, nama:"Letter, e-mail & memo", k:["Personal letter/e-mail: tempat-tanggal, salam pembuka (Dear …), isi, salam penutup (Love, Regards), nama pengirim.","Tujuan surat pribadi biasanya: berterima kasih, berbagi kabar, mengundang, meminta maaf.","Memo: pesan resmi singkat di kantor/sekolah. Unsur: To, From, Date, Subject, isi."],
+ r:["Thank you for … = berterima kasih","I'm writing to … = tujuan surat","Subject = perihal"], j:"Soal 'the purpose of the letter' biasanya terjawab di paragraf pertama.",
+ soal:[
+  {g:"email1", q:"What is the main purpose of Kirana's e-mail?", o:["To invite Uncle Bayu to her birthday","To thank Uncle Bayu for the telescope","To ask for a new telescope","To tell about her school","To complain about the weather"], a:1, p:"Paragraf pertama: \"Thank you so much for the telescope …\"."},
+  {g:"email1", q:"What did Kirana see last night?", o:["Saturn's rings","The craters on the Moon","Shooting stars","The hills","Uncle Bayu's photos"], a:1, p:"\"I could see its craters clearly\" — its = the Moon's."},
+  {g:"email1", q:"Why will they go to the hills next month?", o:["To visit Uncle Bayu","Because the sky is darker there","To buy another telescope","To have a picnic","Because it is her birthday"], a:1, p:"\"where the sky is darker, so I can try to see Saturn's rings\"."},
+  {g:"email1", q:"\"I'll send you photos when we do.\" The word \"we\" refers to …", o:["Kirana and Uncle Bayu","Kirana and her dad","Kirana and her friends","Uncle Bayu and Dad","the readers"], a:1, p:"Yang pergi ke bukit adalah Kirana dan ayahnya (\"Dad says we can go …\")."},
+  {g:"memo1", q:"To whom is the memo written?", o:["All parents","All Grade 8 students","All Grade 8 homeroom teachers","The principal","The vice principal"], a:2, p:"To: All Grade 8 homeroom teachers."},
+  {g:"memo1", q:"What will the parents receive at the meeting?", o:["Invitations","Report cards","Certificates","Books","Uniforms"], a:1, p:"\"Report cards will be given directly to the parents.\""},
+  {g:"memo1", q:"The word \"directly\" in the memo is closest in meaning to …", o:["late","in person","by post","quickly","secretly"], a:1, p:"Directly = langsung (diberikan langsung kepada orang tua)."},
+  {g:"memo1", q:"When was the memo written?", o:["12 May","17 May","Saturday","9 a.m.","After the meeting"], a:0, p:"Date: 12 May. Rapatnya 17 Mei."}
+ ]},
+{id:4, nama:"Label, schedule & advertisement", k:["Label: informasi produk — komposisi, cara pakai, peringatan, tanggal kedaluwarsa.","Schedule: jadwal (pelajaran, penerbangan, kereta). Baca tabel dengan teliti; soal sering meminta hitung durasi.","Advertisement: menawarkan produk/jasa; bahasa persuasif."],
+ r:["Ingredients = komposisi","Net volume / net weight = isi bersih","Negotiable = harga bisa ditawar","Second-hand = bekas"], j:"Pada soal jadwal, hitung selisih waktu dengan teliti (jam dan menit terpisah).",
+ soal:[
+  {g:"label1", q:"How much orange concentrate does the drink contain?", o:["250 ml","10%","30%","1%","50%"], a:1, p:"\"orange concentrate (10%)\"."},
+  {g:"label1", q:"What should you do before drinking it?", o:["Heat it","Shake it well","Add sugar","Mix it with water","Keep it in a warm place"], a:1, p:"\"Shake well before drinking.\""},
+  {g:"label1", q:"Where can we find the expiry date?", o:["On the top of the can","On the bottom of the can","In the ingredients list","It is not given","On the side of the box"], a:1, p:"\"Best before: see the bottom of the can.\""},
+  {g:"sched1", q:"Which flight arrives in Solo before 8 a.m.?", o:["GA 210","QZ 755","ID 635","None of them","All of them"], a:0, p:"GA 210 tiba pukul 07.25."},
+  {g:"sched1", q:"How long is the flight from Jakarta to Surabaya?", o:["1 hour 15 minutes","1 hour 30 minutes","1 hour 45 minutes","2 hours","1 hour"], a:1, p:"11.15 – 12.45 = 1 jam 30 menit."},
+  {g:"ad1", q:"What is the advertisement about?", o:["Renting a bicycle","Selling a used bicycle","Repairing bicycles","Buying new tyres","A bicycle race"], a:1, p:"\"FOR SALE: Second-hand bicycle\"."},
+  {g:"ad1", q:"\"Rp850,000 (negotiable)\" means the price …", o:["is fixed","can be discussed and possibly lowered","is very expensive","includes new tyres only","must be paid twice"], a:1, p:"Negotiable = bisa ditawar."},
+  {g:"ad1", q:"When can buyers meet Pak Dimas?", o:["In the morning","After 4 p.m.","At lunchtime","On Sunday only","Before school"], a:1, p:"\"Meet Pak Dimas at the school canteen after 4 p.m.\""}
+ ]},
+{id:5, nama:"Descriptive & report text", k:["Descriptive: menggambarkan satu orang/tempat/benda TERTENTU. Struktur: identification → description.","Report: menggambarkan sesuatu secara UMUM (jenis hewan, fenomena alam). Struktur: general classification → description.","Keduanya memakai simple present tense (kecuali deskripsi orang yang sudah tiada)."],
+ r:["Descriptive: My grandfather, Borobudur Temple, my cat Tom","Report: Volcanoes, Hornbills, Elephants","Kata sifat: tall, thin, patient, fertile"], j:"Soal 'which is NOT true' — cek setiap pilihan ke teks, coret yang disebut.",
+ soal:[
+  {g:"desc1", q:"What does the text mainly describe?", o:["Aircraft engines","The writer's grandfather","The Air Force","Morning exercise","A funny story"], a:1, p:"Seluruh teks menggambarkan Pak Harun, kakek penulis."},
+  {g:"desc1", q:"Why are Grandpa's hands rough?", o:["He walks every morning","He worked with aircraft engines for thirty years","He is seventy years old","He likes gardening","He tells jokes"], a:1, p:"\"His hands are rough because he worked with aircraft engines for thirty years.\""},
+  {g:"desc1", q:"Which statement is NOT true about Pak Harun?", o:["He is seventy years old","He has a thick moustache","He is short and fat","He is patient and funny","He walks two kilometres every morning"], a:2, p:"Teks menyebut \"tall and thin\", bukan pendek dan gemuk."},
+  {g:"desc1", q:"The purpose of the text is …", o:["to tell a past experience","to describe a particular person","to explain how to repair engines","to persuade readers to join the Air Force","to describe old people in general"], a:1, p:"Descriptive text menggambarkan satu orang tertentu."},
+  {g:"rep1", q:"What is the difference between magma and lava?", o:["Magma is hotter than lava","Magma is below the surface; lava has reached the surface","Lava is made of gas","Magma is solid; lava is liquid","There is no difference"], a:1, p:"\"Molten rock below the surface is called magma; when it reaches the surface, it is called lava.\""},
+  {g:"rep1", q:"Why do many farmers live on the slopes of volcanoes?", o:["The air is cooler","Volcanic ash makes the soil fertile","Land is cheap","It is safe from eruptions","There are many rivers"], a:1, p:"\"volcanic ash makes the soil very fertile\"."},
+  {g:"rep1", q:"The word \"escape\" in the first sentence is closest in meaning to …", o:["come out","stay inside","freeze","grow","disappear"], a:0, p:"Escape = keluar (melalui lubang di kerak bumi)."},
+  {g:"rep1", q:"The text is an example of a report text because it …", o:["tells a personal experience","describes volcanoes in general","gives steps to do something","tells a legend","invites readers"], a:1, p:"Report menggambarkan sesuatu secara umum (gunung api secara umum)."}
+ ]},
+{id:6, nama:"Narrative text", k:["Tujuan: menghibur (to entertain). Contoh: fabel, legenda, dongeng, cerita pendek.","Struktur: orientation (tokoh, tempat, waktu) → complication (masalah) → resolution (penyelesaian) → (re-orientation / moral value).","Memakai simple past tense dan kata penghubung waktu."],
+ r:["Once upon a time / Long ago = pembuka orientation","Suddenly, then, finally = penanda alur","Moral value = pesan moral"], j:"Soal reference (it, they, him): ganti kata ganti dengan pilihan jawaban lalu baca ulang kalimatnya.",
+ soal:[
+  {g:"nar1", q:"What is the complication of the story?", o:["Sari practised for weeks","The wind broke Sari's kite the night before the festival","Grandfather found a bamboo stick","Sari's kite flew the highest","Sari whispered to her grandfather"], a:1, p:"Masalah muncul saat angin merusak rangka layang-layang."},
+  {g:"nar1", q:"How was the problem solved?", o:["Sari bought a new kite","Sari and her grandfather built a new frame","Sari borrowed her friend's kite","The festival was postponed","Sari did not join the festival"], a:1, p:"\"Together they worked until midnight to build a new frame.\""},
+  {g:"nar1", q:"\"It was not as pretty as before, but it was lighter.\" The word \"it\" refers to …", o:["the bamboo stick","the fence","the new kite","the festival","the wind"], a:2, p:"Yang dibandingkan dengan sebelumnya adalah layang-layang dengan rangka baru."},
+  {g:"nar1", q:"What can we learn from the story?", o:["Kites are dangerous","Never play outside at night","Don't give up; working together can solve problems","Always buy expensive materials","Bamboo is better than paper"], a:2, p:"Sari tidak menyerah dan berhasil bersama kakeknya."},
+  {g:"nar2", q:"Where does the story take place?", o:["In a big city","In a dry valley","On a ship","In a forest","In a palace"], a:1, p:"Orientation: \"there was a dry valley\"."},
+  {g:"nar2", q:"Why did Raka survive the flood?", o:["He could swim","He followed the old woman's advice to climb the hill","He built a boat","He left the valley earlier","The rain did not reach his house"], a:1, p:"Ia naik ke bukit sesuai pesan nenek tua."},
+  {g:"nar2", q:"How can we describe most of the villagers?", o:["Generous","Selfish","Brave","Hardworking","Honest"], a:1, p:"\"people kept their water for themselves\" dan menolak memberi minum → egois."},
+  {g:"nar2", q:"What is the communicative purpose of the text?", o:["To describe a lake","To entertain readers with a story","To explain how rain forms","To report an accident","To give instructions"], a:1, p:"Narrative text bertujuan menghibur."}
+ ]},
+{id:7, nama:"Recount text", k:["Tujuan: menceritakan kembali kejadian/pengalaman nyata di masa lalu.","Struktur: orientation → events (urut waktu) → re-orientation (kesan/penutup).","Biografi juga termasuk recount (urutan peristiwa hidup seseorang).","Simple past tense; kata urutan: first, then, after that, finally."],
+ r:["Last holiday, yesterday, in 1998 = penanda waktu lampau","Was born, studied, became, died = kata kerja biografi"], j:"Bedakan recount (nyata, tanpa konflik besar) dan narrative (imajinatif, ada complication).",
+ soal:[
+  {g:"rec1", q:"What did the scouts do first after they arrived?", o:["Hiked to a hilltop","Set up four tents","Sang songs","Watched the sunrise","Went home"], a:1, p:"\"We arrived at noon and set up four tents\"."},
+  {g:"rec1", q:"What problem did the scouts have in the evening?", o:["They lost their way","Rainwater came into one tent","The river flooded the camp","They had no food","It was too hot"], a:1, p:"\"Water came into one tent\"."},
+  {g:"rec1", q:"How did the writer feel at the end of the trip?", o:["Bored","Angry","Tired but happy","Scared","Disappointed"], a:2, p:"\"We went home that afternoon, tired but happy.\""},
+  {g:"rec1", q:"\"It was cold, but the view was amazing.\" The word \"amazing\" means …", o:["boring","very beautiful and surprising","dark","dangerous","ordinary"], a:1, p:"Amazing = menakjubkan."},
+  {g:"rec2", q:"Where did Habibie study aeronautical engineering?", o:["Bandung","Jakarta","Aachen, Germany","Parepare","The Netherlands"], a:2, p:"\"he studied aeronautical engineering in Aachen, Germany\"."},
+  {g:"rec2", q:"What was the N250 Gatotkaca?", o:["A ship","A turboprop plane designed by Indonesian engineers","A rocket","A train","A satellite"], a:1, p:"\"the N250 Gatotkaca, a turboprop plane that made its first flight in 1995\"."},
+  {g:"rec2", q:"When did Habibie become President of Indonesia?", o:["1936","1970s","1995","1998","2019"], a:3, p:"\"In 1998 Habibie became the third President of Indonesia.\""},
+  {g:"rec2", q:"The text mainly tells us about …", o:["the history of the N250","the life of B.J. Habibie","aircraft companies in Germany","the city of Parepare","how planes fly"], a:1, p:"Teks biografi: urutan kehidupan B.J. Habibie."}
+ ]},
+{id:8, nama:"Procedure text", k:["Tujuan: memberi tahu cara membuat/melakukan sesuatu.","Struktur: goal (judul) → materials/ingredients → steps.","Kalimat perintah (imperative): Cut, Tape, Pull, Aim. Kata urutan: first, next, then, finally."],
+ r:["How to make … / How to use …","Imperative = kata kerja bentuk dasar di awal kalimat"], j:"Soal 'what should you do after step X' → baca langkah setelahnya, bukan sebelumnya.",
+ soal:[
+  {g:"pro1", q:"What is the goal of the first text?", o:["To describe a rocket","To explain how to make a simple water rocket","To tell about a rocket launch","To sell plastic bottles","To report on space travel"], a:1, p:"Judul: How to Make a Simple Water Rocket."},
+  {g:"pro1", q:"How many plastic bottles are needed?", o:["One","Two","Three","Four","Five"], a:1, p:"\"two 1.5-litre plastic bottles\"."},
+  {g:"pro1", q:"What should you do right after attaching the fins?", o:["Cut the nose cone","Fill the rocket one-third full with water and close it","Connect the pump","Launch the rocket","Tape the nose cone"], a:1, p:"Langkah 4 setelah langkah 3 (fins)."},
+  {g:"pro1", q:"Why should you \"stand back\" when the rocket launches?", o:["To see it better","For safety","To pump faster","To take photos","To catch it"], a:1, p:"Stand back = menjauh demi keselamatan."},
+  {g:"pro2", q:"What is the first step in using a fire extinguisher?", o:["Aim at the flames","Squeeze the handle","Pull the safety pin","Sweep side to side","Call the fire brigade"], a:2, p:"P = Pull the safety pin."},
+  {g:"pro2", q:"Where should you aim the nozzle?", o:["At the top of the flames","At the base of the fire","At the ceiling","At the door","At the smoke"], a:1, p:"\"Aim the nozzle at the base of the fire, not at the flames.\""},
+  {g:"pro2", q:"What should you do if the fire becomes too big?", o:["Keep sweeping","Pull another pin","Leave the building immediately and call the fire brigade","Open all the windows","Pour water on it"], a:2, p:"Kalimat terakhir teks."},
+  {g:"pro2", q:"Sentences like \"Pull the safety pin\" are called …", o:["questions","imperative sentences","passive sentences","conditional sentences","exclamations"], a:1, p:"Kalimat perintah = imperative."}
+ ]},
+{id:9, nama:"Songs, grammar & vocabulary", k:["Lagu: pahami pesan (message) dan bahasa kiasan (figurative language).","Tenses inti: simple present (fakta/kebiasaan), simple past (lampau), present perfect (have/has + V3), future (will).","Passive: be + V3. Comparative: -er / more …; superlative: -est / the most ….","Menyusun kata/kalimat acak: cari subjek & predikat dulu, lalu kalimat utama paragraf."],
+ r:["go – went – gone; read – read – read; write – wrote – written; fly – flew – flown","big – bigger – the biggest; good – better – the best"], j:"Kata keterangan waktu adalah kunci tenses: yesterday (past), already/since (perfect), tomorrow (future).",
+ soal:[
+  {g:"song1", q:"What is the main message of the song?", o:["Clouds bring rain","Difficulties make us stronger, so keep chasing our dreams","Morning is the best time to fly","We should stay home during storms","Brothers should not fly"], a:1, p:"\"Every storm will make me stronger … Keep your wings wide open\"."},
+  {g:"song1", q:"Which word rhymes with \"fade\" in the song?", o:["light","made","clouds","calling","stronger"], a:1, p:"fade – made berima (-ade)."},
+  {q:"Yesterday my brother ___ to the airport to pick up our cousin.", o:["go","goes","went","has gone","will go"], a:2, p:"Yesterday → simple past: went."},
+  {q:"I have ___ this book three times, and I still love it.", o:["read","reading","reads","to read","readed"], a:0, p:"Present perfect: have + V3 (read – read – read)."},
+  {q:"Choose the correct passive form: \"Indonesian engineers designed the N250.\"", o:["The N250 designed Indonesian engineers.","The N250 was designed by Indonesian engineers.","The N250 is designing by Indonesian engineers.","The N250 were designed by Indonesian engineers.","Indonesian engineers were designed by the N250."], a:1, p:"Past passive: was + V3 + by."},
+  {q:"Arrange the words: at – every – wakes up – she – 5 a.m. – morning", o:["She wakes up at 5 a.m. every morning.","She every morning wakes up at 5 a.m.","At 5 a.m. every she wakes up morning.","She wakes up every at 5 a.m. morning.","Every morning she at 5 a.m. wakes up."], a:0, p:"Pola: subjek (She) + kata kerja (wakes up) + keterangan waktu (at 5 a.m. every morning)."},
+  {q:"Arrange the sentences into a good paragraph: (1) Then, she mixed flour, eggs, and sugar. (2) Last Sunday, Mia baked a cake for her mother. (3) Finally, she decorated it with strawberries. (4) After that, she baked the mixture for 40 minutes.", o:["2-1-4-3","1-2-3-4","2-4-1-3","3-1-4-2","2-1-3-4"], a:0, p:"Orientation (2) → Then (1) → After that (4) → Finally (3)."},
+  {q:"Jupiter is much ___ than Earth.", o:["big","bigger","biggest","more big","the biggest"], a:1, p:"Membandingkan dua benda → comparative: bigger than."}
+ ]},
+{id:10, nama:"Listening: interactional conversation", k:["Baca pilihan jawaban sebelum audio diputar agar tahu informasi yang dicari.","Kenali ungkapan: menawarkan bantuan (Can I help you?), menolak sopan (I'd love to, but …), setuju/tidak setuju, saran (Why don't we …?), memberi selamat, meminta maaf.","Soal waktu, harga, dan jumlah sering butuh hitungan kecil."],
+ r:["I'd love to, but … = menolak","How about …? / Why don't we …? = saran","I'm afraid I can't … = menolak sopan","Sure / Of course = setuju"], j:"Jangan terjebak kata yang persis sama dengan audio; pahami maksud percakapan.",
+ soal:[
+  {s:["Woman: Can I help you with those heavy boxes?","Man: Oh, thank you. That's very kind of you."], q:"What does the woman do?", o:["Asks for help","Offers help","Refuses help","Complains","Apologizes"], a:1, p:"\"Can I help you …?\" = menawarkan bantuan."},
+  {s:["Man: Why don't we study together at the library after school?","Woman: Good idea. I need help with physics anyway."], q:"What does the man suggest?", o:["Playing football","Studying together at the library","Going home early","Skipping physics","Buying a book"], a:1, p:"\"Why don't we …\" = memberi saran."},
+  {s:["Woman: The train to Solo leaves at eight forty.","Man: Then we should be at the station twenty minutes before that."], q:"What time should they be at the station?", o:["8.00","8.20","8.40","9.00","8.10"], a:1, p:"8.40 − 20 menit = 8.20."},
+  {s:["Man: I'm sorry I broke your ruler, Lina.","Woman: Never mind. I have another one."], q:"How does Lina respond?", o:["She is angry","She accepts the apology","She asks him to pay","She cries","She tells the teacher"], a:1, p:"\"Never mind\" = tidak apa-apa (menerima permintaan maaf)."},
+  {s:["Woman: Do you think we should use the bus or the train for the trip?","Man: I prefer the train. It's faster and more comfortable."], q:"Why does the man prefer the train?", o:["It's cheaper","It's faster and more comfortable","It stops near his house","The bus is full","He doesn't like buses"], a:1, p:"\"It's faster and more comfortable.\""},
+  {s:["Man: How much is this T-shirt?","Woman: It's sixty thousand rupiah, but today there's a twenty percent discount."], q:"How much does the man pay for the T-shirt?", o:["Rp12,000","Rp40,000","Rp48,000","Rp60,000","Rp72,000"], a:2, p:"Diskon 20% dari 60.000 = 12.000 → 48.000."},
+  {s:["Woman: Have you finished your science project?","Man: Not yet. I still need to write the conclusion."], q:"What does the man still need to do?", o:["Start the project","Write the conclusion","Do the experiment","Buy materials","Present the project"], a:1, p:"\"I still need to write the conclusion.\""},
+  {s:["Man: Congratulations on being accepted into the robotics team!","Woman: Thanks! I've been practising for months."], q:"Why does the man congratulate the woman?", o:["She won a race","She was accepted into the robotics team","She finished practising","She built a robot","It's her birthday"], a:1, p:"\"Congratulations on being accepted into the robotics team!\""}
+ ]}
+];
+
+</script>
+<script>
+/* Dua paket simulasi Bahasa Inggris orisinal: 10 listening + 30 reading. b = bab terkait. */
+Object.assign(window.TEKS, {
+ s1ann:{judul:"Text 1", isi:"<p class='center'><b>ATTENTION, ALL STUDENTS!</b></p><p>Our school will hold a Blood Donation Day on Wednesday, 9 October, from 8 a.m. to 12 noon in the multipurpose hall. Teachers, parents, and students aged 17 or older are welcome to donate.</p><p>Younger students can help as volunteers by welcoming donors and serving snacks. Please register with Mr. Fajar in the health room before Monday.</p><p>Student Council</p>"},
+ s1inv:{judul:"Text 2", isi:"<p>Hi Nadia,</p><p>Guess what? Our family is moving to a new house next week! Mom wants to hold a small thanksgiving dinner on Saturday evening at 6.30. It would be great if you and your parents could come. The new address is Jl. Kenanga No. 8, two blocks behind the old mosque.</p><p>Text me if you can't find it.</p><p>See you,<br>Putri</p>"},
+ s1lab:{judul:"Text 3", isi:"<p><b>VITA-C 500 mg</b> — Dietary supplement</p><p>Dosage: Adults: 1 tablet a day after meals. Children under 12: ask a doctor before use.</p><p>Store in a cool, dry place, away from sunlight. Close the lid tightly after use.</p><p>EXP: 03/2028</p>"},
+ s1desc:{judul:"Text 4", isi:"<p>Dirgantara Mandala Museum in Yogyakarta is one of the largest aviation museums in Indonesia. It is located inside an Air Force base, about eight kilometres from the city centre.</p><p>The museum has several large hangars. Visitors can see dozens of real aircraft, from small training planes to a large transport plane parked outside. There is also a room full of uniforms, medals, and photos from the history of the Indonesian Air Force.</p><p>The museum is popular with students because the guides explain everything in a fun way, and visitors can take photos with the aircraft.</p>"},
+ s1rep:{judul:"Text 5", isi:"<p>Komodo dragons are the largest living lizards in the world. They can grow up to three metres long and weigh more than 70 kilograms. They live only on a few islands in East Nusa Tenggara, including Komodo, Rinca, and Flores.</p><p>Komodo dragons are carnivores. They eat deer, pigs, and even buffalo. Their bite is dangerous because their saliva contains harmful bacteria and venom.</p><p>Because their number is small, Komodo dragons are protected, and their home is now a national park.</p>"},
+ s1nar:{judul:"Text 6", isi:"<p>A crow found a piece of cheese and flew to a tall branch to eat it. A hungry fox below wanted the cheese, so he began to praise the crow. \"What beautiful feathers you have! I am sure your voice is even more beautiful,\" said the fox.</p><p>Proud of the compliment, the crow opened her beak to sing. The cheese fell down, and the fox quickly caught it.</p><p>\"Your voice is fine,\" the fox laughed, \"but you should not trust everyone who praises you.\"</p><p class='small'>(retold fable)</p>"},
+ s1rec:{judul:"Text 7", isi:"<p>Last month I joined a national science olympiad in Semarang. On the first day, all participants took a written test for three hours. The questions were much harder than I expected, especially in physics.</p><p>On the second day, we did an experiment on the speed of sound. My partner and I made a mistake at first, but we repeated the measurement carefully and got a good result.</p><p>On the last day, the winners were announced. I didn't win a medal, but I learned a lot and made friends from many provinces. Next year I will try again.</p>"},
+ s1pro:{judul:"Text 8", isi:"<p><b>How to Make a Simple Compass</b></p><p>You need: a sewing needle, a magnet, a small piece of cork, and a bowl of water.</p><ol><li>Stroke the needle with one end of the magnet about 30 times in the same direction.</li><li>Push the needle carefully through the side of the cork.</li><li>Float the cork in the bowl of water.</li><li>Wait until the needle stops moving. It now points north–south.</li></ol>"}
+});
+Object.assign(window.TEKS, {
+ s2ann:{judul:"Text 1", isi:"<p class='center'><b>AUDITION</b></p><p>Do you love singing or playing music? The school band is looking for a new vocalist and a keyboard player. The audition will be held on Friday, 21 February, at 2 p.m. in the music room.</p><p>Each participant must perform one song for no more than five minutes. Bring your own instrument except for the keyboard. Sign up on the list on the music room door.</p><p>Mr. Hendrik, Music Teacher</p>"},
+ s2let:{judul:"Text 2", isi:"<p>Dear Aldi,</p><p>I'm sorry I couldn't come to your birthday party last Saturday. My little sister had a high fever, and my parents had to take her to the hospital, so I stayed at home to look after our grandmother.</p><p>My sister is much better now. I bought you a book about airplanes; I'll give it to you at school on Monday. I hope you like it.</p><p>Your friend,<br>Farel</p>"},
+ s2sch:{judul:"Text 3", isi:"<table class='tb'><tr><th>Time</th><th>Monday</th><th>Wednesday</th><th>Friday</th></tr><tr><td>07.00–08.20</td><td>Mathematics</td><td>English</td><td>Physics</td></tr><tr><td>08.20–09.40</td><td>Biology</td><td>Mathematics</td><td>Chemistry</td></tr><tr><td>09.40–10.00</td><td colspan='3' style='text-align:center'>Break</td></tr><tr><td>10.00–11.20</td><td>English</td><td>Physical Education</td><td>Mathematics</td></tr></table>"},
+ s2desc:{judul:"Text 4", isi:"<p>Raja Ampat is a group of more than 1,500 small islands in Southwest Papua. It is famous all over the world for its clear blue sea and rich coral reefs.</p><p>Scientists say the waters of Raja Ampat have one of the highest numbers of coral and fish species on Earth. Divers can swim with manta rays, turtles, and colourful fish. On land, visitors can climb small hills to see the famous view of green islands scattered across the sea.</p><p>To protect its beauty, every visitor must pay a conservation fee before exploring the area.</p>"},
+ s2rep:{judul:"Text 5", isi:"<p>Bees are flying insects closely related to wasps and ants. There are thousands of species of bees, but the best known is the honeybee, which lives in large groups called colonies.</p><p>A colony has three types of bees: one queen, which lays eggs; hundreds of male drones; and thousands of female worker bees, which collect nectar and pollen, make honey, and protect the hive.</p><p>Bees are very important for farming. When they move from flower to flower, they carry pollen and help plants produce fruits and seeds.</p>"},
+ s2nar:{judul:"Text 6", isi:"<p>Long ago, a young man named Malin lived with his poor mother in a fishing village. One day he sailed away to find a better life. Years later, he became a rich merchant and returned with his beautiful wife on a big ship.</p><p>His old mother ran to the harbour to hug him. But Malin was ashamed of her old clothes and said, \"I don't know this woman!\" His mother was heartbroken and prayed to God. Suddenly a storm came, and Malin turned into stone.</p><p class='small'>(retold folk legend from West Sumatra)</p>"},
+ s2rec:{judul:"Text 7", isi:"<p>On my first flight, I travelled with my father from Jakarta to Makassar. We arrived at the airport two hours early, checked in our luggage, and went through the security check.</p><p>When the plane took off, my ears felt strange, and I held my father's hand tightly. After a while, I relaxed and looked out of the window. The clouds looked like white cotton under the wing.</p><p>We landed two and a half hours later. Since that day, I have dreamed of becoming a pilot.</p>"},
+ s2pro:{judul:"Text 8", isi:"<p><b>How to Plant a Mango Seed</b></p><ol><li>Wash the mango seed and let it dry for one day.</li><li>Carefully open the hard shell and take out the bean inside.</li><li>Plant the bean about 2 cm deep in a pot of moist soil.</li><li>Put the pot in a warm, sunny place and water it every two days.</li><li>After two to four weeks, a small shoot will appear.</li></ol>"}
+});
+
+window.SIM = [
+{nama:"Simulasi 1", soal:[
+ {b:10, s:["Man: Excuse me, is this seat taken?","Woman: No, it isn't. Please sit down."], q:"Where are the speakers probably?", o:["In a classroom exam","In a waiting room or on a bus","At a football match","In a kitchen","In a swimming pool"], a:1, p:"Menanyakan kursi kosong lazim di ruang tunggu/kendaraan umum."},
+ {b:10, s:["Woman: I'm going to the bookstore. Do you want to come?","Man: I'd love to, but I have to finish my homework first."], q:"What does the man mean?", o:["He will go now","He can't go because of his homework","He doesn't like books","He has finished his homework","He wants the woman to stay"], a:1, p:"\"I'd love to, but …\" = menolak secara sopan."},
+ {b:10, s:["Man: What time does the football match start?","Woman: At half past three, but the gates open an hour earlier."], q:"When do the gates open?", o:["1.30","2.30","3.00","3.30","4.30"], a:1, p:"Half past three = 3.30. Satu jam lebih awal = 2.30."},
+ {b:10, s:["Woman: You look pale. Are you all right?","Man: I have a headache. I didn't sleep well last night."], q:"What is the man's problem?", o:["He is hungry","He has a headache","He lost his book","He is late","He has a fever"], a:1, p:"\"I have a headache.\""},
+ {b:10, s:["Man: How do you usually go to school?","Woman: I usually ride my bicycle, but when it rains, my father drives me."], q:"How does the woman go to school on rainy days?", o:["By bicycle","On foot","Her father drives her","By bus","By train"], a:2, p:"\"when it rains, my father drives me\"."},
+ {b:10, s:["Woman: How many students joined the science camp?","Man: Forty-five. Twenty of them are girls."], q:"How many boys joined the camp?", o:["20","25","30","45","65"], a:1, p:"45 − 20 = 25."},
+ {b:10, s:["Man: I think we should plant more trees around the school.","Woman: I agree. They will make the school cooler and greener."], q:"What does the woman think of the man's idea?", o:["She disagrees","She agrees","She is not sure","She doesn't care","She wants to cut trees"], a:1, p:"\"I agree.\""},
+ {b:10, s:["Woman: Could you tell me the way to the post office?","Man: Go straight ahead and turn right at the traffic lights. It's opposite the bank."], q:"Where is the post office?", o:["Next to the bank","Opposite the bank","Behind the traffic lights","On the left","Inside the bank"], a:1, p:"\"It's opposite the bank.\""},
+ {b:10, s:["Man: Mom, I got the highest score in the English test!","Woman: That's wonderful, son! I'm so proud of you."], q:"How does the mother feel?", o:["Angry","Proud","Worried","Sad","Bored"], a:1, p:"\"I'm so proud of you.\""},
+ {b:10, s:["Woman: What do you want to be when you grow up?","Man: I want to be an aircraft engineer, so I'm studying hard in physics and maths."], q:"Why is the man studying physics and maths hard?", o:["He wants to be a teacher","He wants to be an aircraft engineer","His parents ask him to","He has a test tomorrow","He likes his teacher"], a:1, p:"Ia ingin menjadi insinyur pesawat."},
+ {b:2, g:"s1ann", q:"What is the text about?", o:["A health check","A blood donation event at school","A sports competition","A parents' meeting","A school holiday"], a:1, p:"\"Our school will hold a Blood Donation Day\"."},
+ {b:2, g:"s1ann", q:"Who can donate blood?", o:["All students","Only teachers","Teachers, parents, and students aged 17 or older","Only parents","Younger students"], a:2, p:"\"Teachers, parents, and students aged 17 or older are welcome to donate.\""},
+ {b:2, g:"s1ann", q:"What can younger students do?", o:["Donate blood","Help as volunteers","Stay at home","Register donors at the hospital","Teach in the hall"], a:1, p:"\"Younger students can help as volunteers\"."},
+ {b:2, g:"s1ann", q:"Where should students register?", o:["In the multipurpose hall","With the Student Council","With Mr. Fajar in the health room","In the classroom","At the hospital"], a:2, p:"\"register with Mr. Fajar in the health room\"."},
+ {b:2, g:"s1inv", q:"Why does Putri write to Nadia?", o:["To say sorry","To invite Nadia and her parents to a dinner at her new house","To ask for help moving","To tell about a mosque","To borrow money"], a:1, p:"Undangan makan malam syukuran di rumah baru."},
+ {b:2, g:"s1inv", q:"Where is Putri's new house?", o:["Next to the old mosque","Two blocks behind the old mosque","In front of the school","Near Nadia's house","On Jl. Melati"], a:1, p:"\"Jl. Kenanga No. 8, two blocks behind the old mosque\"."},
+ {b:2, g:"s1inv", q:"What should Nadia do if she can't find the house?", o:["Go home","Ask at the mosque","Text Putri","Call the police","Wait until Sunday"], a:2, p:"\"Text me if you can't find it.\""},
+ {b:4, g:"s1lab", q:"How many tablets should an adult take each day?", o:["Half a tablet","One tablet","Two tablets","Three tablets","As many as needed"], a:1, p:"\"Adults: 1 tablet a day after meals.\""},
+ {b:4, g:"s1lab", q:"What should parents do before giving it to a 10-year-old child?", o:["Give two tablets","Ask a doctor","Keep it in sunlight","Crush the tablet","Give it before meals"], a:1, p:"\"Children under 12: ask a doctor before use.\""},
+ {b:4, g:"s1lab", q:"\"EXP: 03/2028\" tells us …", o:["the price","the date it was made","the date after which it should not be used","the number of tablets","the dosage"], a:2, p:"EXP = expiry date (kedaluwarsa)."},
+ {b:5, g:"s1desc", q:"Where is the museum located?", o:["In the city centre","Inside an Air Force base, about 8 km from the city centre","In Jakarta","At the airport terminal","In a school"], a:1, p:"\"It is located inside an Air Force base, about eight kilometres from the city centre.\""},
+ {b:5, g:"s1desc", q:"What can visitors see in the museum?", o:["Only photos","Dozens of real aircraft, uniforms, medals, and photos","Ships and trains","Animals","Paintings only"], a:1, p:"Paragraf 2 menyebutkan pesawat asli, seragam, medali, dan foto."},
+ {b:5, g:"s1desc", q:"Why is the museum popular with students?", o:["It is free","The guides explain things in a fun way and visitors can take photos","It is near their school","It has a big canteen","It opens at night"], a:1, p:"Paragraf terakhir."},
+ {b:5, g:"s1rep", q:"Where do Komodo dragons live?", o:["All over Indonesia","Only on a few islands in East Nusa Tenggara","In Java","In Africa","In zoos only"], a:1, p:"\"They live only on a few islands in East Nusa Tenggara\"."},
+ {b:5, g:"s1rep", q:"Why is the Komodo dragon's bite dangerous?", o:["Its teeth are very long","Its saliva contains harmful bacteria and venom","It bites very fast","It is very heavy","It eats buffalo"], a:1, p:"\"their saliva contains harmful bacteria and venom\"."},
+ {b:5, g:"s1rep", q:"The word \"carnivores\" means animals that …", o:["eat plants","eat meat","eat both plants and meat","eat insects only","do not eat"], a:1, p:"Carnivore = pemakan daging."},
+ {b:6, g:"s1nar", q:"Why did the fox praise the crow?", o:["He liked her feathers","He wanted the cheese","He wanted to be her friend","He wanted to hear her sing","He was lost"], a:1, p:"Rubah memuji agar gagak membuka paruh dan kejunya jatuh."},
+ {b:6, g:"s1nar", q:"What is the moral value of the story?", o:["Always share your food","Don't trust everyone who praises you","Singing is good for health","Foxes are kind animals","Eat your food quickly"], a:1, p:"Kalimat terakhir rubah adalah pesan moralnya."},
+ {b:7, g:"s1rec", q:"What did the writer do on the second day?", o:["Took a written test","Did an experiment on the speed of sound","Received a medal","Went sightseeing","Went home"], a:1, p:"\"On the second day, we did an experiment on the speed of sound.\""},
+ {b:7, g:"s1rec", q:"Which statement is true according to the text?", o:["The writer won a gold medal","The test was easier than expected","The writer made friends from many provinces","The olympiad was held in Jakarta","The writer will not try again"], a:2, p:"\"made friends from many provinces\"."},
+ {b:7, g:"s1rec", q:"\"we repeated the measurement carefully\". The word \"we\" refers to …", o:["all participants","the writer and his/her partner","the judges","the teachers","the winners"], a:1, p:"\"My partner and I made a mistake at first, but we repeated …\"."},
+ {b:8, g:"s1pro", q:"What is the first step to make the compass?", o:["Float the cork","Push the needle through the cork","Stroke the needle with a magnet about 30 times","Fill the bowl with water","Wait until the needle stops"], a:2, p:"Langkah 1."},
+ {b:8, g:"s1pro", q:"What happens to the needle at the end?", o:["It sinks","It points north–south","It becomes hot","It breaks","It spins forever"], a:1, p:"\"It now points north–south.\""},
+ {b:8, g:"s1pro", q:"Why should the needle be stroked in the same direction?", o:["To clean it","To make it a magnet","To make it sharper","To make it lighter","To heat it"], a:1, p:"Menggosok searah membuat jarum menjadi magnet (sesuai materi kemagnetan)."},
+ {b:9, q:"Look! The pilots ___ to the plane now.", o:["walk","walked","are walking","have walked","will walk"], a:2, p:"\"Look!\" dan \"now\" → present continuous."},
+ {b:9, q:"My sister ___ in Bandung since 2020.", o:["lives","lived","is living","has lived","will live"], a:3, p:"\"since 2020\" → present perfect: has lived."},
+ {b:9, q:"Mount Everest is ___ mountain in the world.", o:["high","higher","the highest","more high","most high"], a:2, p:"Superlatif: the highest."},
+ {b:9, q:"The letter ___ by Farel yesterday.", o:["writes","was written","is writing","wrote","has write"], a:1, p:"Passive past: was + V3 (written)."},
+ {b:9, q:"Arrange the sentences: (1) After that, we visited the old palace. (2) Last year my family went to Yogyakarta. (3) In the evening, we bought souvenirs in Malioboro. (4) First, we went to Borobudur Temple.", o:["2-4-1-3","4-2-1-3","2-1-4-3","2-3-4-1","1-2-3-4"], a:0, p:"Orientation (2) → First (4) → After that (1) → In the evening (3)."},
+ {b:9, q:"If it rains tomorrow, we ___ the match.", o:["cancel","cancelled","will cancel","would cancel","have cancelled"], a:2, p:"Conditional type 1: If + present, will + V1."}
+]},
+{nama:"Simulasi 2", soal:[
+ {b:10, s:["Woman: Would you like some more rice?","Man: No, thank you. I'm full."], q:"What does the man mean?", o:["He wants more rice","He refuses politely because he is full","He is hungry","He doesn't like rice","He wants tea"], a:1, p:"\"No, thank you. I'm full.\" = menolak dengan sopan."},
+ {b:10, s:["Man: Hurry up! The bus leaves in ten minutes.","Woman: Don't worry. The station is only five minutes from here."], q:"How long does it take to get to the station?", o:["2 minutes","5 minutes","10 minutes","15 minutes","20 minutes"], a:1, p:"\"only five minutes from here\"."},
+ {b:10, s:["Woman: What's your favourite subject?","Man: Physics. I love doing experiments in the laboratory."], q:"Why does the man like physics?", o:["The teacher is kind","He loves doing experiments","It is easy","He wants to be a doctor","He has a lab at home"], a:1, p:"\"I love doing experiments in the laboratory.\""},
+ {b:10, s:["Man: Excuse me, how much are these two notebooks?","Woman: Fifteen thousand each, so thirty thousand altogether."], q:"How much is one notebook?", o:["Rp10,000","Rp15,000","Rp20,000","Rp30,000","Rp45,000"], a:1, p:"\"Fifteen thousand each\"."},
+ {b:10, s:["Woman: I can't open this jar. It's too tight.","Man: Let me try. Here you are."], q:"What does the man do?", o:["He refuses to help","He helps the woman open the jar","He breaks the jar","He buys a new jar","He laughs at her"], a:1, p:"\"Let me try\" lalu berhasil membukanya (\"Here you are\")."},
+ {b:10, s:["Man: Did you watch the rocket launch on TV last night?","Woman: No, I missed it. I was studying for the biology test."], q:"Why did the woman miss the rocket launch?", o:["She was asleep","She was studying for a test","Her TV was broken","She was at school","She wasn't interested"], a:1, p:"\"I was studying for the biology test.\""},
+ {b:10, s:["Woman: Our flight is at nine fifteen, and we need to check in one and a half hours before.","Man: Then let's leave home at seven."], q:"What time do they need to check in?", o:["7.00","7.15","7.45","8.15","9.15"], a:2, p:"9.15 − 1 jam 30 menit = 7.45."},
+ {b:10, s:["Man: I'm really sorry, I forgot to bring your book.","Woman: That's all right. You can bring it tomorrow."], q:"How does the woman respond to the apology?", o:["She is angry","She accepts it and asks him to bring the book tomorrow","She asks for money","She refuses to talk","She cries"], a:1, p:"\"That's all right. You can bring it tomorrow.\""},
+ {b:10, s:["Woman: Which is bigger, the Sun or the Earth?","Man: The Sun, of course. It's about one hundred and nine times wider than the Earth."], q:"What are they talking about?", o:["The Moon and the Earth","The size of the Sun compared to the Earth","The weather","A science test score","A space trip"], a:1, p:"Mereka membandingkan ukuran Matahari dan Bumi."},
+ {b:10, s:["Man: Where will the graduation ceremony be held?","Woman: In the main hall, not on the field, because the weather forecast says it will rain."], q:"Why will the ceremony be held in the main hall?", o:["The field is too small","It is forecast to rain","The hall is new","The principal asked","It is cheaper"], a:1, p:"\"because the weather forecast says it will rain\"."},
+ {b:2, g:"s2ann", q:"What is the purpose of the text?", o:["To sell musical instruments","To invite students to audition for the school band","To announce a concert","To introduce a new teacher","To close the music room"], a:1, p:"Pengumuman audisi vokalis dan pemain keyboard."},
+ {b:2, g:"s2ann", q:"Which instrument does NOT need to be brought by participants?", o:["Guitar","Drum sticks","Violin","Keyboard","Flute"], a:3, p:"\"Bring your own instrument except for the keyboard.\""},
+ {b:2, g:"s2ann", q:"How long can each participant perform?", o:["At least five minutes","No more than five minutes","Ten minutes","Two hours","As long as they want"], a:1, p:"\"no more than five minutes\"."},
+ {b:3, g:"s2let", q:"Why did Farel write the letter?", o:["To invite Aldi","To apologize for not coming to Aldi's party","To ask for a book","To tell about his grandmother's birthday","To thank Aldi"], a:1, p:"\"I'm sorry I couldn't come to your birthday party\"."},
+ {b:3, g:"s2let", q:"Why couldn't Farel come to the party?", o:["He was sick","He had to look after his grandmother while his sister was taken to hospital","He forgot","He was studying","He had no gift"], a:1, p:"Adiknya demam tinggi dibawa ke rumah sakit, Farel menjaga neneknya."},
+ {b:3, g:"s2let", q:"What will Farel give Aldi?", o:["A toy plane","A book about airplanes","A birthday cake","Money","A letter only"], a:1, p:"\"I bought you a book about airplanes\"."},
+ {b:4, g:"s2sch", q:"What lesson do students have at 08.20 on Wednesday?", o:["English","Mathematics","Biology","Chemistry","Physics"], a:1, p:"Rabu 08.20–09.40: Mathematics."},
+ {b:4, g:"s2sch", q:"How many Mathematics lessons are there in the three days?", o:["1","2","3","4","5"], a:2, p:"Senin 07.00, Rabu 08.20, Jumat 10.00 → 3 kali."},
+ {b:4, g:"s2sch", q:"How long is each lesson?", o:["20 minutes","60 minutes","80 minutes","90 minutes","100 minutes"], a:2, p:"07.00–08.20 = 80 menit."},
+ {b:5, g:"s2desc", q:"What is Raja Ampat famous for?", o:["Its tall mountains","Its clear blue sea and rich coral reefs","Its big cities","Its deserts","Its old temples"], a:1, p:"Kalimat kedua paragraf pertama."},
+ {b:5, g:"s2desc", q:"What must every visitor do before exploring the area?", o:["Learn to dive","Pay a conservation fee","Bring a guide from Jakarta","Climb a hill","Feed the fish"], a:1, p:"\"every visitor must pay a conservation fee\"."},
+ {b:5, g:"s2desc", q:"The word \"scattered\" in paragraph 2 is closest in meaning to …", o:["spread over a wide area","sinking","connected","burning","hidden"], a:0, p:"Scattered = tersebar."},
+ {b:5, g:"s2rep", q:"What is the main job of worker bees?", o:["Laying eggs","Collecting nectar and pollen, making honey, and protecting the hive","Mating with the queen","Sleeping in the hive","Building nests in trees"], a:1, p:"Paragraf 2."},
+ {b:5, g:"s2rep", q:"Why are bees important for farming?", o:["They eat pests","They carry pollen and help plants produce fruits and seeds","They make the soil fertile","They protect crops from rain","They eat weeds"], a:1, p:"Paragraf terakhir: penyerbukan."},
+ {b:5, g:"s2rep", q:"How many queens are there in a colony?", o:["None","One","Hundreds","Thousands","Two"], a:1, p:"\"one queen, which lays eggs\"."},
+ {b:6, g:"s2nar", q:"Why did Malin say \"I don't know this woman!\"?", o:["He really didn't know her","He was ashamed of his poor mother","His wife told him to","He was angry about the storm","He was sick"], a:1, p:"\"Malin was ashamed of her old clothes\"."},
+ {b:6, g:"s2nar", q:"What happened to Malin at the end of the story?", o:["He became richer","He turned into stone","He sailed away","He apologized and lived happily","He became a fisherman"], a:1, p:"\"Malin turned into stone.\""},
+ {b:6, g:"s2nar", q:"What is the moral value of the story?", o:["Always travel by ship","Never forget and respect your parents","Rich people are happy","Storms are dangerous","Don't get married"], a:1, p:"Durhaka kepada ibu berakibat buruk → hormati orang tua."},
+ {b:7, g:"s2rec", q:"How did the writer feel when the plane took off?", o:["Bored","Nervous","Angry","Sleepy","Hungry"], a:1, p:"Telinga terasa aneh dan memegang tangan ayah erat → gugup."},
+ {b:7, g:"s2rec", q:"How long was the flight?", o:["One hour","Two hours","Two and a half hours","Three hours","Five hours"], a:2, p:"\"We landed two and a half hours later.\""},
+ {b:7, g:"s2rec", q:"\"The clouds looked like white cotton\" is used to …", o:["describe how the clouds looked","explain how cotton is made","say the weather was bad","describe the airplane","tell the time"], a:0, p:"Perbandingan (simile) menggambarkan rupa awan."},
+ {b:8, g:"s2pro", q:"What should you do before opening the shell?", o:["Plant it","Wash the seed and let it dry for one day","Water it","Put it in the sun","Cut the mango"], a:1, p:"Langkah 1."},
+ {b:8, g:"s2pro", q:"How often should the pot be watered?", o:["Every day","Every two days","Once a week","Twice a day","Never"], a:1, p:"\"water it every two days\"."},
+ {b:8, g:"s2pro", q:"When will a small shoot appear?", o:["After one day","After two days","After two to four weeks","After two months","Immediately"], a:2, p:"Langkah 5."},
+ {b:9, q:"While I ___ my homework, the lights went out.", o:["do","did","was doing","am doing","have done"], a:2, p:"Kejadian yang sedang berlangsung di masa lampau lalu terpotong → past continuous."},
+ {b:9, q:"The new airport ___ next year.", o:["opened","has opened","will be opened","is opening yesterday","was opened"], a:2, p:"Next year → future passive: will be opened."},
+ {b:9, q:"This exam is ___ than the last one.", o:["difficult","more difficult","most difficult","difficulter","the most difficult"], a:1, p:"Kata sifat panjang → more difficult than."},
+ {b:9, q:"The synonym of \"enormous\" is …", o:["tiny","huge","quick","quiet","weak"], a:1, p:"Enormous = huge (sangat besar)."},
+ {b:9, q:"Arrange the words: the – launched – rocket – was – successfully – yesterday", o:["The rocket was launched successfully yesterday.","Yesterday rocket the was launched successfully.","The rocket launched was successfully yesterday.","Successfully the rocket yesterday launched was.","The was rocket launched yesterday successfully."], a:0, p:"Subjek (The rocket) + was + V3 (launched) + keterangan cara + waktu."},
+ {b:9, q:"She ___ to Bali twice, but she has never been to Lombok.", o:["goes","went","has been","is going","will go"], a:2, p:"Pengalaman hingga sekarang (twice … has never been) → present perfect: has been."}
+]}
+];
+
+</script>
+<script>
+/* Acak urutan pilihan secara tetap (seeded) agar kunci tersebar merata dan sama setiap dibuka */
+(function(){
+  function rng(s){return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
+  var n=5;
+  function mix(list){list.forEach(function(x){var r=rng(n+=15),idx=[0,1,2,3,4];
+    for(var i=4;i>0;i--){var j=Math.floor(r()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t;}
+    x.o=idx.map(function(i){return x.o[i];});x.a=idx.indexOf(x.a);});}
+  window.BAB.forEach(function(b){mix(b.soal);});
+  window.SIM.forEach(function(s){mix(s.soal);});
+})();
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='pradita.ing.v1';let st={best:{},hist:[]};
+try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const pad=n=>String(n).padStart(2,'0'),L='ABCDE';
+const mx=s=>String(s).replace(/⟦([^⟧]+)⟧/g,(m,b)=>{const rows=b.split(';').map(r=>r.split(','));return `<span class="mx" style="grid-template-columns:repeat(${rows[0].length},auto)">${rows.flat().map(c=>`<span>${c.trim()}</span>`).join('')}</span>`;});
+const tgl=()=>new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+
+/* ---------- Peta bab ---------- */
+function dial(v){const r=26,c=2*Math.PI*r,f=v==null?0:v/100;return `<svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--co2)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${v>=80?'var(--ok)':'var(--co)'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${v==null?'—':v}</text></svg>`;}
+function renderHome(){
+  $('#babGrid').innerHTML=BAB.map(b=>{const v=st.best[b.id];return `<a class="card gauge" href="#bab-${b.id}">${dial(v)}<div><span class="small mut">Bab ${b.id}</span><h3>${b.nama}</h3><span class="lvl ${b.id===10?'kim':b.id===9?'bio':''}">${b.id===10?'Listening':b.id===9?'Grammar & song':'Reading'}</span></div></a>`}).join('');
+  const vals=Object.values(st.best);$('#sBab').textContent=vals.filter(v=>v>=80).length+'/'+BAB.length;
+  $('#sAvg').textContent=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length)+'%':'—';
+  const sim=st.hist.filter(h=>h.t==='sim').slice(-1)[0];$('#sSim').textContent=sim?sim.s+'%':'—';
+}
+
+/* ---------- Bab ---------- */
+let curBab=1;
+function renderBab(id){
+  curBab=id;const b=BAB.find(x=>x.id===id);
+  $('#babInfo').innerHTML=`<div class="bhead"><div><span class="small mut">Bab ${b.id} dari ${BAB.length}</span><h2>${b.nama}</h2></div>
+    <div class="bnav">${id>1?`<a class="btn" href="#bab-${id-1}">← Bab ${id-1}</a>`:''}${id<BAB.length?`<a class="btn" href="#bab-${id+1}">Bab ${id+1} →</a>`:''}</div></div>
+    <div class="card"><div class="mat"><div><h4>Konsep kunci</h4><ul>${b.k.map(x=>`<li>${mx(x)}</li>`).join('')}</ul></div>
+    <div><h4>Ungkapan & kata kunci</h4><div class="rumus">${b.r.map(x=>`<div>${mx(x)}</div>`).join('')}</div></div></div>
+    <div class="trap"><b>Tips menjawab:</b> ${b.j}</div>
+    <div class="modes"><button class="btn pri" data-go="lat" type="button">Latihan ${b.soal.length} soal (pembahasan langsung)</button><button class="btn acc" data-go="uji" type="button">Uji bab · 15 menit</button>${st.best[id]!=null?`<span class="small mut" style="align-self:center">Nilai terbaik: ${st.best[id]}%</span>`:''}</div></div>`;
+  $('#babQuiz').innerHTML='';
+}
+$('#babInfo').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const b=BAB.find(x=>x.id===curBab);
+  start({el:'#babQuiz',title:'Bab '+b.id+' · '+b.nama,soal:b.soal.map(q=>Object.assign({b:b.id},q)),mode:g.dataset.go==='lat'?'lat':'to',min:15,kind:'bab',id:b.id});
+  $('#babQuiz').scrollIntoView({behavior:'smooth'});});
+
+/* ---------- Simulasi ---------- */
+function renderSimPick(){
+  const cards=SIM.map((s,i)=>({t:s.nama,d:'Paket tetap: 10 listening + 30 reading (8 teks + grammar).',k:'s'+i}));
+  cards.push({t:'Simulasi acak',d:'40 soal diambil acak dari bank '+BAB.reduce((a,b)=>a+b.soal.length,0)+' soal latihan bab (semua soal bab). Urutan berbeda setiap kali.',k:'r'});
+  $('#simCards').innerHTML=cards.map(c=>`<div class="card"><h3>${c.t}</h3><p class="mut small">${c.d}</p><button class="btn pri" data-sim="${c.k}" type="button">Mulai · 90 menit</button></div>`).join('');
+  const h=st.hist.slice(-10).reverse();
+  $('#hist').innerHTML=h.length?`<div class="bars">${h.map(x=>`<div class="bar"><span>${x.n} <span class="mut">${x.d}</span></span><div class="tr"><i style="width:${x.s}%;background:${x.s>=80?'var(--ok)':'var(--co)'}"></i></div><span>${x.s}%</span></div>`).join('')}</div>`:'<p class="mut">Belum ada riwayat. Nilai uji bab dan simulasi akan muncul di sini.</p>';
+}
+$('#simCards').addEventListener('click',e=>{const b=e.target.closest('[data-sim]');if(!b)return;const k=b.dataset.sim;let soal,nama;
+  if(k==='r'){const pool=BAB.flatMap(x=>x.soal.map(q=>Object.assign({b:x.id},q)));const L=pool.filter(q=>q.s),grp={},solo=[];pool.filter(q=>!q.s).forEach(q=>{if(q.g)(grp[q.g]=grp[q.g]||[]).push(q);else solo.push(q);});const keys=Object.keys(grp);for(let i=keys.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[keys[i],keys[j]]=[keys[j],keys[i]];}let R=[];for(const g of keys){if(R.length+grp[g].length>30)continue;R=R.concat(grp[g]);}solo.sort(()=>Math.random()-.5);while(R.length<32&&solo.length)R.push(solo.pop());soal=L.concat(R).slice(0,40);nama='Simulasi acak';}
+  else{const s=SIM[+k.slice(1)];soal=s.soal;nama=s.nama;}
+  $('#simPick').classList.add('hide');start({el:'#simQuiz',title:nama,soal,mode:'to',min:90,kind:'sim'});window.scrollTo(0,0);});
+
+/* ---------- Mesin ujian ---------- */
+let T=null,tick=null;
+function start(o){clearInterval(tick);T=Object.assign(o,{ans:o.soal.map(()=>null),rag:o.soal.map(()=>false),cur:0,end:Date.now()+o.min*60000,done:false});if(o.mode==='to')tick=setInterval(upd,1000);draw();}
+function upd(){const el=$('#timer');if(!T||T.done||!el)return;const ms=T.end-Date.now();if(ms<=0){finish(true);return;}el.textContent=pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms%60000/1000));el.classList.toggle('low',ms<5*60000);}
+const babName=id=>{const b=BAB.find(x=>x.id===id);return b?b.nama:'';};
+function draw(){
+  const q=T.soal[T.cur],i=T.cur,a=T.ans[i],lat=T.mode==='lat',show=lat&&a!==null,n=T.soal.length;
+  $(T.el).innerHTML=`<div class="cbar"><div><h2 style="font-size:30px">${T.title}</h2><span class="small mut">${lat?'Mode latihan':'Mode ujian'} · ${T.ans.filter(x=>x!==null).length}/${n} terjawab</span></div>
+    ${lat?'':'<div class="timer" id="timer">--:--</div>'}<button class="btn pri" data-act="sub" type="button">${lat?'Selesai':'Kumpulkan'}</button></div>
+  <div class="cbt"><div class="card">
+    <div class="qtopic">Soal ${i+1} dari ${n}${T.kind==='sim'?' · Bab '+q.b+' '+babName(q.b):''}${q.en?' · English':''}</div>
+    ${q.g?`<div class="passage"><b>${TEKS[q.g].judul}</b>${TEKS[q.g].isi}</div>`:''}${q.s?`<div class="listen"><button class="btn acc" data-act="play" type="button">▶ Putar audio</button><button class="btn" data-act="trs" type="button">Tampilkan transkrip</button><span class="small mut">Pakai headset. Dibacakan suara bahasa Inggris perangkat.</span></div><div class="passage hide" id="trsBox">${q.s.map(l=>`<div>${l}</div>`).join('')}</div>`:''}<div class="qtxt">${mx(q.q)}</div>
+    ${q.o.map((o,j)=>{let c=a===j?'sel':'';if(show){c=j===q.a?'right':a===j?'wrong':'';}return `<button class="choice ${c}" data-c="${j}" type="button" ${show?'disabled':''}><b>${L[j]}</b><span>${mx(o)}</span></button>`}).join('')}
+    ${lat?'':`<div class="sure"><label><input type="radio" name="yr" value="y" ${!T.rag[i]?'checked':''}> Saya Yakin</label><label><input type="radio" name="yr" value="r" ${T.rag[i]?'checked':''}> Saya Ragu</label></div>`}
+    ${show?`<div class="expl"><b>${a===q.a?'Benar!':'Belum tepat. Jawaban '+L[q.a]+'.'}</b> ${mx(q.p)}</div>`:''}
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:14px"><button class="btn" data-act="prev" type="button" ${i===0?'disabled':''}>← Sebelumnya</button><button class="btn pri" data-act="next" type="button" ${i===n-1?'disabled':''}>Berikutnya →</button></div>
+  </div><aside class="card"><h3 style="font-size:20px">Nomor soal</h3>
+    <div class="legend">${lat?'<span><i style="background:var(--ok)"></i>Benar</span><span><i style="background:var(--acc)"></i>Salah</span>':'<span><i style="background:var(--co)"></i>Yakin</span><span><i style="background:var(--rg)"></i>Ragu</span>'}<span><i style="border:1.5px solid var(--line)"></i>Kosong</span></div>
+    <div class="navq">${T.soal.map((s,j)=>{let c='';if(T.ans[j]!==null)c=lat?(T.ans[j]===s.a?'ok':'no'):(T.rag[j]?'rag':'ans');return `<button type="button" data-n="${j}" class="${c} ${j===i?'cur':''}">${j+1}</button>`}).join('')}</div>
+    <button class="btn" data-act="quit" type="button" style="margin-top:14px;width:100%">Batalkan</button></aside></div>`;
+  if(!lat)upd();
+}
+function onClick(e){
+  if(!T||T.done||!e.target.closest(T.el))return;const t=e.target;
+  const c=t.closest('[data-c]');if(c&&!c.disabled){T.ans[T.cur]=+c.dataset.c;draw();return;}
+  const n=t.closest('[data-n]');if(n){stopSpeak();T.cur=+n.dataset.n;draw();top();return;}
+  const act=t.closest('[data-act]');if(!act)return;const A=act.dataset.act;
+  if(A==='play'){speak(T.soal[T.cur]);return;}
+  if(A==='trs'){const b=$('#trsBox');if(b)b.classList.toggle('hide');return;}
+  if(A!=='play')stopSpeak();
+  if(A==='prev'&&T.cur>0){T.cur--;draw();top();}
+  if(A==='next'&&T.cur<T.soal.length-1){T.cur++;draw();top();}
+  if(A==='sub'){const k=T.ans.filter(x=>x===null).length,r=T.rag.filter((x,j)=>x&&T.ans[j]!==null).length;
+    ask(T.mode==='lat'?'Selesaikan latihan?':'Kumpulkan jawaban?',`${k} soal masih kosong${T.mode==='lat'?'':' dan '+r+' ditandai ragu'}. Jawaban tidak bisa diubah setelah ini.`,'Kumpulkan',()=>finish(false));}
+  if(A==='quit')ask('Batalkan?','Jawaban yang sudah diisi akan hilang.','Ya, batalkan',()=>{clearInterval(tick);const el=T.el;T=null;$(el).innerHTML='';if(el==='#simQuiz')$('#simPick').classList.remove('hide');});
+}
+function speak(q){const box=$('#trsBox');
+  if(!('speechSynthesis' in window)){if(box)box.classList.remove('hide');return;}
+  try{stopSpeak();const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)(US|GB)/i.test(v.lang));
+    const lines=q.s.map(l=>l.replace(/^(Man|Woman|Announcer):\s*/,'')).concat(['Question: '+q.q]);
+    lines.forEach((t,ix)=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;const man=ix<q.s.length&&/^Man/.test(q.s[ix]);
+      if(vs.length)u.voice=vs[man&&vs.length>1?1:0];u.pitch=man?.8:1.15;speechSynthesis.speak(u);});
+  }catch(err){if(box)box.classList.remove('hide');}}
+function stopSpeak(){try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}}
+function top(){const el=$(T.el+' .cbt');if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView();}
+document.addEventListener('click',onClick);
+document.addEventListener('change',e=>{if(T&&e.target.name==='yr'){T.rag[T.cur]=e.target.value==='r';draw();}});
+let cb=null;function ask(t,p,y,f){$('#dlgT').textContent=t;$('#dlgP').textContent=p;$('#dlgYes').textContent=y;cb=f;$('#dlg').classList.remove('hide');$('#dlgYes').focus();}
+$('#dlgNo').addEventListener('click',()=>$('#dlg').classList.add('hide'));
+$('#dlgYes').addEventListener('click',()=>{$('#dlg').classList.add('hide');if(cb)cb();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').classList.add('hide');});
+function finish(auto){
+  clearInterval(tick);stopSpeak();T.done=true;const arr=T.soal,benar=arr.filter((q,j)=>T.ans[j]===q.a).length,s=Math.round(benar/arr.length*100);
+  if(T.kind==='bab'){st.best[T.id]=Math.max(st.best[T.id]||0,s);}
+  st.hist.push({t:T.kind,n:T.title,s,d:tgl()});save();
+  const by={};arr.forEach((q,j)=>{by[q.b]=by[q.b]||[0,0];by[q.b][1]++;if(T.ans[j]===q.a)by[q.b][0]++;});
+  const weak=Object.entries(by).filter(([k,v])=>v[0]<v[1]).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]);
+  const msg=s>=85?'Luar biasa, pertahankan!':s>=80?'Target 80% tercapai.':s>=60?'Lumayan. Pelajari pembahasan soal yang salah lalu ulangi.':'Baca ulang ringkasan materi dan kerjakan latihan dulu.';
+  $(T.el).innerHTML=`<div class="card"><div class="score"><div class="big">${s}%</div><div><h2 style="font-size:30px">${T.title} — ${benar} benar dari ${arr.length}</h2><p class="mut">${auto?'Waktu habis, jawaban otomatis dikumpulkan. ':''}${msg}</p></div></div>
+    ${T.kind==='sim'&&weak.length?`<h3 style="margin-top:14px">Bab yang perlu diulang</h3><div class="bars">${weak.slice(0,8).map(([k,v])=>`<div class="bar"><a href="#bab-${k}">Bab ${k} · ${babName(+k)}</a><div class="tr"><i style="width:${v[0]/v[1]*100}%"></i></div><span>${v[0]}/${v[1]}</span></div>`).join('')}</div>`:''}
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center">${T.kind==='sim'?'<button class="btn pri" data-r="back" type="button">Pilih simulasi lain</button>':`<button class="btn pri" data-r="again" type="button">Ulangi bab ini</button>${T.id<BAB.length?`<a class="btn" href="#bab-${T.id+1}">Lanjut bab ${T.id+1} →</a>`:''}`}
+    <label style="display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer"><input type="checkbox" id="onlyW" style="width:20px;height:20px"> Tampilkan yang salah saja</label></div></div>
+    <div class="card" style="margin-top:16px" id="rev"></div>`;
+  const R=T;const rev=()=>{const ow=$('#onlyW').checked;$('#rev').innerHTML='<h3>Pembahasan</h3>'+arr.map((q,j)=>{const a=R.ans[j],ok=a===q.a;if(ow&&ok)return'';
+    return `<div class="ritem"><div class="small mut">Soal ${j+1}${R.kind==='sim'?' · Bab '+q.b+' '+babName(q.b):''}${q.g?' · '+TEKS[q.g].judul:''}</div>${q.s?`<div class="passage small">${q.s.join('<br>')}</div>`:''}<div>${mx(q.q)}</div>
+    <div style="font-weight:700;color:${ok?'var(--ok)':'var(--acc)'}">${ok?'✓ Benar':'✗ '+(a===null?'Kosong':'Jawabanmu '+L[a]+'. '+mx(q.o[a]))} · Kunci ${L[q.a]}. ${mx(q.o[q.a])}</div><div class="expl">${mx(q.p)}</div></div>`}).join('');};
+  rev();$('#onlyW').addEventListener('change',rev);
+  const bk=$(R.el+' [data-r]');if(bk)bk.addEventListener('click',()=>{if(bk.dataset.r==='back'){$(R.el).innerHTML='';$('#simPick').classList.remove('hide');renderSimPick();}else start(Object.assign({},R,{done:false}));});
+  $(R.el).scrollIntoView();
+}
+
+/* ---------- Routing ---------- */
+function route(){
+  const h=location.hash.slice(1);let v='beranda',id=null;
+  const m=h.match(/^bab-(\d+)$/);if(m&&+m[1]>=1&&+m[1]<=BAB.length){v='bab';id=+m[1];}else if(h==='simulasi')v='simulasi';
+  if(T&&!T.done&&T.mode==='to'&&!(v==='simulasi'&&T.kind==='sim')&&!(v==='bab'&&T.kind==='bab'&&id===T.id)){/* tinggalkan ujian */clearInterval(tick);T=null;$('#simQuiz').innerHTML='';$('#simPick').classList.remove('hide');}
+  ['beranda','bab','simulasi'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
+  $$('#nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  if(v==='beranda')renderHome();
+  if(v==='bab'&&!(T&&T.kind==='bab'&&T.id===id&&!T.done)){renderBab(id);$('#nav a[data-v=bab]').setAttribute('href','#bab-'+id);}
+  if(v==='simulasi'&&!(T&&T.kind==='sim'))renderSimPick();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
